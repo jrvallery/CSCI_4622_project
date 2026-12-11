@@ -1,1 +1,7 @@
 /data/
+
+# Python and editor clutter
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+.DS_Store

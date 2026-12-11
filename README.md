@@ -8,6 +8,28 @@
 - Jacob Lehman
 - James Vallery
 
+## Code and results
+
+| Notebook | Model | Labels |
+| --- | --- | --- |
+| `logistic_regression.ipynb` | One logistic regression per label, `C` tuned per sensor set | All 51 |
+| `mlp.ipynb` | One multilabel neural network, hidden layers and dropout tuned per sensor set | All 51 |
+| `walking_decision_tree.ipynb` | Decision tree, depth and leaf size tuned per sensor set | Walking |
+
+All three use the same 48 training and 12 test participants, the same 10
+validation participants (held out of training to choose settings and cutoffs),
+the same five sensor sets, and balanced accuracy as the target metric:
+
+- `data_preparation.py`: loading, participant split, validation participants, sensor sets, missing-value filling, scaling
+- `evaluation.py`: scores, per-label cutoffs, and every plot
+- `results/<model>/`: result tables (`*.csv`) and every figure (`figures/*.png`), written when a notebook runs
+- `Docs/archive/`: retired notebooks (code, results, and what replaced them)
+
+To run: install `reqs.txt` (`python -m pip install -r reqs.txt`), put the
+ExtraSensory per-participant files in `data/ExtraSensory.per_uuid_features_labels/`,
+then run `logistic_regression.ipynb` and `mlp.ipynb` before
+`walking_decision_tree.ipynb` (its last chart compares all three models on walking).
+
 ## Problem Space
 
 We want to use machine learning to figure out which smartphone sensors are needed to recognize a person’s activity or context.
